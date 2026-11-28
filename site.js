@@ -363,9 +363,7 @@
     tabBtns.forEach(function (btn) {
       var on = btn.getAttribute("data-tab") === id;
       btn.setAttribute("aria-selected", on ? "true" : "false");
-      if (on && btn.scrollIntoView) {
-        try { btn.scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" }); } catch (err) {}
-      }
+      if (on) revealTab(btn);
     });
     if (opts.updateHash !== false) {
       try { history.replaceState(null, "", "#" + id); } catch (err) {}
@@ -374,7 +372,7 @@
       var panel = document.getElementById(id);
       if (panel) {
         var offset = stickyShell ? stickyShell.offsetHeight : 0;
-        var y = panel.getBoundingClientRect().top + window.pageYOffset - offset - 12;
+        var y = panel.getBoundingClientRect().top + window.pageYOffset - offset - 28;
         var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
       }
@@ -391,6 +389,22 @@
       if (tabBtns[i].getAttribute("aria-selected") === "true") return i;
     }
     return 0;
+  }
+
+  /* Slide the tab row just enough to show the selected label, without moving the page. */
+  function revealTab(btn) {
+    var scroller = btn.parentElement;
+    if (!scroller) return;
+    var gutter = 12;
+    var scrollerBox = scroller.getBoundingClientRect();
+    var buttonBox = btn.getBoundingClientRect();
+    var delta = buttonBox.left - scrollerBox.left;
+    var max = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    if (delta < gutter) {
+      scroller.scrollLeft = Math.max(0, Math.min(max, scroller.scrollLeft + delta - gutter));
+    } else if (delta + buttonBox.width > scrollerBox.width - gutter) {
+      scroller.scrollLeft = Math.max(0, Math.min(max, scroller.scrollLeft + delta + buttonBox.width - (scrollerBox.width - gutter)));
+    }
   }
 
   function updateTabArrows() {
