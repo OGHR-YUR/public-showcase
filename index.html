@@ -16,7 +16,7 @@
     <div class="sticky-shell">
       <header class="topbar">
         <div class="wrap topbar-in">
-          <a class="brand" id="topBrand" href="#home" data-goto="home">Oscar <span>G.</span></a>
+          <a class="brand" id="topBrand" href="#home" data-goto="home">O.G.<span>AutoSpa</span><span class="brand-second">&amp; Services</span></a>
           <a class="phone-link js-phone" href="sms:+13853468125">385-346-8125</a>
         </div>
       </header>
@@ -30,7 +30,11 @@
         </div>
       </nav>
       <div class="tab-bar" id="tabBar">
-        <div class="wrap tab-bar-in" role="tablist" aria-label="Showcase sections">
+        <div class="wrap tab-bar-row">
+        <button class="tab-arrow" type="button" id="tabPrev" aria-label="Previous section">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="tab-bar-in" role="tablist" aria-label="Showcase sections">
           <button class="tab-btn" type="button" role="tab" id="tab-home" aria-controls="home" aria-selected="true" data-tab="home">Home</button>
           <button class="tab-btn" type="button" role="tab" id="tab-services" aria-controls="services" aria-selected="false" data-tab="services">Services</button>
           <button class="tab-btn" type="button" role="tab" id="tab-filming" aria-controls="filming" aria-selected="false" data-tab="filming">Filming</button>
@@ -45,6 +49,10 @@
           <button class="tab-btn" type="button" role="tab" id="tab-consultation" aria-controls="consultation" aria-selected="false" data-tab="consultation">Free Consultation</button>
           <button class="tab-btn" type="button" role="tab" id="tab-book" aria-controls="book" aria-selected="false" data-tab="book">Book a Date</button>
         </div>
+        <button class="tab-arrow" type="button" id="tabNext" aria-label="Next section">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6 15.5 12l-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        </div>
       </div>
     </div>
 
@@ -54,7 +62,7 @@
       <div class="hero-copy">
         <div class="wrap">
           <p class="hero-loc" id="heroLoc">Salt Lake City Area · Utah</p>
-          <h1 id="heroBrand">Oscar <span class="thin">G.</span></h1>
+          <h1 id="heroBrand">O.G.AutoSpa <span class="thin">&amp; Services</span></h1>
           <p class="hero-sub pop" id="heroSub">Oscar G. runs four brands from this front door. O.G.AutoSpa details vehicles where you are. O.G.Productions films live shows. O.G.Edits cuts video and podcasts. O.G.Products is the catalog and the merch.</p>
           <p class="hero-sponsor" id="heroSponsor">AutoSpa · Productions · Edits · Products</p>
           <p class="hero-sponsor" id="heroPartner" hidden>In partnership with Los Vakeros &amp; IC Ent.</p>
@@ -75,7 +83,7 @@
         <div class="brand-grid">
           <article class="brand-card">
             <h3>O.G.AutoSpa</h3>
-            <p>Mobile detailing around Kearns, UT. Exterior, standard, and premium packages are starting prices and can increase with the condition of the vehicle.</p>
+            <p>Mobile detailing around Kearns, UT. Exterior, standard, and premium packages are starting prices and can increase with the condition of the vehicle. Book a vehicle size on the price list. A <span data-policy="depositPercent"></span> deposit is taken at booking.</p>
             <a class="go" href="#services" data-goto="services">See detailing prices</a>
           </article>
           <article class="brand-card">
@@ -111,15 +119,15 @@
       <section id="services" class="tab-panel" role="tabpanel" aria-labelledby="tab-services" hidden>
         <div class="sec-head"><h2>Detailing Services</h2><div class="rule" aria-hidden="true"></div></div>
         <p class="sec-intro">Mobile detailing by O.G.AutoSpa. Email <a class="js-email-detail" href="mailto:o.g.autospa.services@gmail.com">o.g.autospa.services@gmail.com</a> or text <a class="js-phone" href="sms:+13853468125">385-346-8125</a>.</p>
-        <p class="price-banner">Starting prices. They can increase depending on the condition of the vehicle. Sedans and coupes share a price. Regular-cab and extended-cab trucks use the midsize/small or large truck price.</p>
-        <p class="class-note">No travel fee within <span data-policy="miles"></span> miles of <span data-policy="base"></span>. Outside <span data-policy="miles"></span> miles, a travel fee applies and is quoted when you book. Appointments that start after <span data-fee-text="detailingAfterHoursAfter"></span> add a flat <strong data-fee="detailingAfterHours"></strong> after-hours fee to the balance. Before you book a detail, you'll choose whether you can supply water and power, or whether you prefer Oscar brings his own water and power source.</p>
+        <p class="price-banner">Starting prices, before tax. They can increase depending on the condition of the vehicle. Sedans and coupes share a price. Regular-cab and extended-cab trucks use the midsize/small or large truck price. Tap Book on a vehicle size to schedule that service. A <span data-policy="depositPercent"></span> deposit is taken at booking.</p>
+        <p class="class-note">No travel fee within <span data-policy="miles"></span> miles of <span data-policy="base"></span>. Outside <span data-policy="miles"></span> miles, a travel fee applies and is quoted when you book. Appointments that start after <span data-fee-text="detailingAfterHoursAfter"></span> add a flat <strong data-fee="detailingAfterHours"></strong> after-hours fee to the balance. When you book, tell Oscar whether you can supply water and power, or whether you prefer he brings his own.</p>
         <div class="promo-deal" role="note">
           <div class="promo-deal-badge"><b data-offer="firstDetailOff"></b> OFF<span>First Detail</span></div>
           <div class="promo-deal-copy">
             <h3>First-Time Client Deal</h3>
             <p>New to O.G.AutoSpa? Get <strong><span data-offer="firstDetailOff"></span> off your first full detail service</strong>. Mention this deal when you book — the discount comes off your final total. One per first-time client.</p>
           </div>
-          <button class="svc-book" type="button" data-book="standardInteriorExterior">Book a detail</button>
+          <a class="svc-book" href="#pricing">Book a detail</a>
         </div>
         <div class="promo-deal" role="note">
           <div class="promo-deal-badge"><b data-offer="responderMilitaryPercent"></b> OFF<span>Any Service</span></div>
@@ -127,7 +135,7 @@
             <h3>First Responders &amp; Military</h3>
             <p>First responders and military service members <strong>save <span data-offer="responderMilitaryPercent"></span> on any service</strong> — detailing, filming, or editing. Mention it when you book and the discount comes off your final total.</p>
           </div>
-          <button class="svc-book" type="button" data-book="standardInteriorExterior">Book a detail</button>
+          <a class="svc-book" href="#pricing">Book a detail</a>
         </div>
 
         <div class="svc-list">
@@ -138,10 +146,6 @@
               <p>Exterior wash with a light interior vacuum. Paint, wheels and tires, and glass.</p>
               <div data-tiers="exteriorOnly"></div>
             </div>
-            <div class="svc-row">
-              <span class="svc-tag">Starting prices</span>
-              <button class="svc-book" type="button" data-book="exteriorOnly">Book</button>
-            </div>
           </article>
           <article class="svc">
             <div class="svc-num">02</div>
@@ -149,10 +153,6 @@
               <h3>Standard Interior &amp; Exterior</h3>
               <p>Interior and exterior together. The everyday full detail.</p>
               <div data-tiers="standardInteriorExterior"></div>
-            </div>
-            <div class="svc-row">
-              <span class="svc-tag">Starting prices</span>
-              <button class="svc-book" type="button" data-book="standardInteriorExterior">Book</button>
             </div>
           </article>
           <article class="svc">
@@ -162,10 +162,6 @@
               <p>Interior and exterior with steam, extraction, and clay.</p>
               <div data-tiers="premiumInteriorExterior"></div>
             </div>
-            <div class="svc-row">
-              <span class="svc-tag">Starting prices</span>
-              <button class="svc-book" type="button" data-book="premiumInteriorExterior">Book</button>
-            </div>
           </article>
           <article class="svc">
             <div class="svc-num">04</div>
@@ -173,10 +169,6 @@
               <h3>Standard Interior Only</h3>
               <p>The cabin on its own: vacuum, wipe-down, and a reset of the interior.</p>
               <div data-tiers="standardInteriorOnly"></div>
-            </div>
-            <div class="svc-row">
-              <span class="svc-tag">Starting prices</span>
-              <button class="svc-book" type="button" data-book="standardInteriorOnly">Book</button>
             </div>
           </article>
           <article class="svc">
@@ -186,16 +178,12 @@
               <p>Interior only, with steam and extraction.</p>
               <div data-tiers="premiumInteriorOnly"></div>
             </div>
-            <div class="svc-row">
-              <span class="svc-tag">Starting prices</span>
-              <button class="svc-book" type="button" data-book="premiumInteriorOnly">Book</button>
-            </div>
           </article>
           <article class="svc">
             <div class="svc-num">06</div>
             <div>
               <h3>Pet Hair Removal</h3>
-              <p>Optional add-on on a detail. Starting price, before tax, and it can go up depending on how much hair is in the vehicle. Choose it in the booking summary.</p>
+              <p>Optional add-on on a detail. Starting price, before tax, and it can go up depending on how much hair is in the vehicle. Mention it when you book.</p>
             </div>
             <div class="svc-row">
               <span class="svc-tag" data-price-key="petHair"></span>
@@ -205,7 +193,7 @@
             <div class="svc-num">07</div>
             <div>
               <h3>Acid Wash</h3>
-              <p>Add-on for Exterior Only, Standard Interior &amp; Exterior, and Premium Interior &amp; Exterior. The price is before tax and can go up depending on condition. Choose it in the booking summary.</p>
+              <p>Add-on for Exterior Only, Standard Interior &amp; Exterior, and Premium Interior &amp; Exterior. The price is before tax and can go up depending on condition. Mention it when you book.</p>
               <div data-tiers="acidWash"></div>
             </div>
           </article>
@@ -1083,23 +1071,23 @@
         <div class="faq-list">
           <article class="faq-item">
             <h3>Do you come to me?</h3>
-            <p>Yes. This is a mobile service based in <span data-policy="base"></span>. When you book a detail, you choose one option: you can supply water and power, or you prefer Oscar brings his own water and power source. Either option works.</p>
+            <p>Yes. This is a mobile service based in <span data-policy="base"></span>. When you book a detail, tell Oscar whether you can supply water and power, or whether you prefer he brings his own. Either option works.</p>
           </article>
           <article class="faq-item">
             <h3>How does booking work?</h3>
-            <p>Tap Book on a service. Detailing asks you to choose water and power before you continue. Then pick card or cash. Card payments add sales tax as its own line. Cash has no tax. The deposit is <span data-policy="depositPercent"></span> of that total. Detailing, filming, and editing share one calendar so the appointments don't overlap. If a booking link is still blank, the button texts <span class="js-phone">385-346-8125</span> instead.</p>
+            <p>On AutoSpa pricing, tap Book next to the vehicle size. That opens the priced service on Acuity, and a <span data-policy="depositPercent"></span> deposit is taken at booking. Ceramic, correction, tint, wraps, and the other quote services still request a quote. Filming and editing use Book on their own pages. Detailing, filming, and editing share one calendar so the appointments don't overlap.</p>
           </article>
           <article class="faq-item">
             <h3>When is payment due?</h3>
-            <p>For detailing, the balance is due at the end of the job. For videography, the balance is due on delivery of the edited video. The deposit is collected to hold the date.</p>
+            <p>A <span data-policy="depositPercent"></span> deposit is taken at booking to hold the date. For detailing, the balance is due at the end of the job. For videography, the balance is due on delivery of the edited video.</p>
           </article>
           <article class="faq-item">
             <h3>Are the prices final?</h3>
-            <p>No. Prices on the menu are starting prices and can increase depending on the condition of the vehicle. The menu shows the service price. Tax is added in the booking summary when you choose card.</p>
+            <p>No. Prices on the menu are starting prices before tax and can increase depending on the condition of the vehicle. Booking a priced detail takes a <span data-policy="depositPercent"></span> deposit at booking. The deposit is half of the service price after tax.</p>
           </article>
           <article class="faq-item">
             <h3>How is the deposit calculated?</h3>
-            <p>The deposit is <span data-policy="depositPercent"></span> of the service price after tax. On a card payment, tax is included first, then the deposit is half of that total. Cash has no tax, so the deposit is half of the service price. The deposit is non-refundable. If you reschedule, it rolls over to the new time.</p>
+            <p>The deposit taken at booking is <span data-policy="depositPercent"></span> of the service price after tax. On a card payment, tax is included first, then the deposit is half of that total. Cash has no tax, so the deposit is half of the service price. The deposit is non-refundable. If you reschedule, it rolls over to the new time.</p>
           </article>
           <article class="faq-item">
             <h3>How late can I cancel?</h3>
@@ -1134,7 +1122,7 @@
 
       <section id="consultation" class="tab-panel" role="tabpanel" aria-labelledby="tab-consultation" hidden>
         <div class="sec-head"><h2>Free Consultation</h2><div class="rule" aria-hidden="true"></div></div>
-        <p class="sec-intro">Talk through a detail, a coating, filming, or an edit before you book. Consultations are free and use the same shared calendar once their booking links are connected.</p>
+        <p class="sec-intro">Talk through a detail, a coating, filming, or an edit before you book. Phone and in-person consultations are free and book on the shared calendar. They do not take a deposit. A priced detail is booked from AutoSpa pricing.</p>
         <div class="pricing-grid">
           <article class="price-card">
             <h4>15-minute phone call</h4>
@@ -1190,10 +1178,10 @@
 
       <section id="book" class="tab-panel" role="tabpanel" aria-labelledby="tab-book" hidden>
         <div class="sec-head"><h2>Book a Date</h2><div class="rule" aria-hidden="true"></div></div>
-        <p class="sec-intro">Each service has its own booking link, and every one of them lands on one shared calendar so detailing, filming, and editing don't overlap. Open a service and tap Book. The summary is where you pick card or cash.</p>
+        <p class="sec-intro">Priced detailing is booked from AutoSpa pricing. Tap Book next to the vehicle size to open that service on Acuity. A <span data-policy="depositPercent"></span> deposit is taken at booking. Quote services stay quote requests. Filming and editing book from their own pages. Everything lands on one shared calendar.</p>
         <div class="book-card">
           <h3>Pick a service to book</h3>
-          <p>While a booking link is blank, the button says booking is coming soon and texts <strong class="js-phone">385-346-8125</strong> instead of opening a broken page.</p>
+          <p>For a priced detail, open AutoSpa pricing and tap Book on the vehicle size. Acuity takes the deposit when the appointment is booked.</p>
           <div class="book-actions">
             <a class="btn btn-red" href="#services" data-goto="services">Detailing</a>
             <a class="btn btn-dark" href="#filming" data-goto="filming">Filming</a>
@@ -1209,7 +1197,7 @@
           <p><strong>Cash:</strong> no tax.</p>
           <p><strong>Deposit:</strong> <span data-policy="depositPercent"></span> of the total after tax. Non-refundable. It rolls over if you reschedule.</p>
           <p><strong>Cancellation:</strong> at least <span data-policy="cutoff"></span> before the appointment.</p>
-          <p><strong>Water and power:</strong> a detail booking asks you to choose supplying water and power, or having Oscar bring his own water and power source, before you continue.</p>
+          <p><strong>Water and power:</strong> when you book a detail, tell Oscar whether you can supply water and power, or whether you prefer he brings his own.</p>
         </div>
         <p class="deposit-note" data-deposit-note></p>
       </section>
@@ -1224,7 +1212,7 @@
         <span>Filming &amp; edits: <a class="js-email-film" href="mailto:ogproductions385@gmail.com">ogproductions385@gmail.com</a></span>
         <span>No travel fee within <span data-policy="miles"></span> miles of <span data-policy="base"></span></span>
         <span>Instagram: <a class="ig-link" href="https://www.instagram.com/o.g.autospa.services/" target="_blank" rel="noopener">@o.g.autospa.services</a></span>
-        <span>A <span data-policy="depositPercent"></span> deposit is required when booking. Cancel at least <span data-policy="cutoff"></span> before the appointment.</span>
+        <span>A <span data-policy="depositPercent"></span> deposit is taken at booking. Cancel at least <span data-policy="cutoff"></span> before the appointment.</span>
       </div>
     </footer>
 
@@ -1239,7 +1227,7 @@
     </div>
 
     <noscript>
-      <p class="wrap" style="padding: 16px 20px">Turn on JavaScript to see prices and the booking summary, or text 385-346-8125.</p>
+      <p class="wrap" style="padding: 16px 20px">Turn on JavaScript to see prices and booking links, or text 385-346-8125.</p>
     </noscript>
 
     <script src="site-config.js"></script>

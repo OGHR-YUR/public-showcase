@@ -97,12 +97,25 @@
     el.textContent = priceText(key);
   });
 
+  /* Priced services store one Acuity URL per vehicle size. Add-on tiers do not. */
   document.querySelectorAll("[data-tiers]").forEach(function (el) {
-    var price = priceRecord(el.getAttribute("data-tiers"));
+    var key = el.getAttribute("data-tiers");
+    var price = priceRecord(key);
     if (!price || !price.tiers) return;
+    var urls = OG.bookingUrls[key];
+    var serviceName = OG.services[key] ? OG.services[key].name : "";
     var html = '<ul class="tier-list">';
     price.tiers.forEach(function (tier) {
-      html += "<li><span>" + esc(tier.label) + "</span><strong>" + dollars(tier.amount) + "</strong></li>";
+      var url = urls && typeof urls === "object" ? cleanUrl(urls[tier.id]) : "";
+      html += "<li><span>" + esc(tier.label) + "</span>";
+      if (url) {
+        var label = "Book " + (serviceName ? serviceName + ", " : "") + tier.label + ". A " + OG.policies.depositPercent + "% deposit is taken at booking.";
+        html += '<span class="tier-action"><strong>' + dollars(tier.amount) + "</strong>";
+        html += '<a class="svc-book" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="' + esc(label) + '">Book</a></span>';
+      } else {
+        html += "<strong>" + dollars(tier.amount) + "</strong>";
+      }
+      html += "</li>";
     });
     html += "</ul>";
     el.innerHTML = html;
@@ -242,7 +255,7 @@
     }
   });
 
-  var depositNote = "A " + OG.policies.depositPercent + "% deposit is required. It is " + OG.policies.depositPercent + "% of the service price after tax: card payments add tax first, and cash has no tax. The deposit is non-refundable, and it rolls over if you reschedule. Cancel at least " + OG.policies.cancellationCutoffHours + " hours before the appointment.";
+  var depositNote = "A " + OG.policies.depositPercent + "% deposit is taken at booking. It is " + OG.policies.depositPercent + "% of the service price after tax: card payments add tax first, and cash has no tax. The deposit is non-refundable, and it rolls over if you reschedule. Cancel at least " + OG.policies.cancellationCutoffHours + " hours before the appointment.";
   document.querySelectorAll("[data-deposit-note]").forEach(function (el) {
     el.textContent = depositNote;
   });
@@ -296,9 +309,9 @@
     if (heroLoc) heroLoc.hidden = id === "podcast";
     if (heroPartner) heroPartner.hidden = state !== "productions";
     if (heroSponsor) heroSponsor.hidden = state === "productions";
-    if (state !== heroBrandState) {
+      if (state !== heroBrandState) {
       heroBrandState = state;
-      if (state === "home") heroBrand.innerHTML = 'Oscar <span class="thin">G.</span>';
+      if (state === "home") heroBrand.innerHTML = 'O.G.AutoSpa <span class="thin">&amp; Services</span>';
       else if (state === "productions") heroBrand.innerHTML = 'O.G. <span class="thin">Productions</span>';
       else if (state === "both") heroBrand.innerHTML = 'O.G.AutoSpa <span class="thin">&amp; Services</span><span class="thin">O.G. Productions</span>';
       else heroBrand.innerHTML = 'O.G.AutoSpa <span class="thin">&amp; Services</span>';
@@ -320,7 +333,7 @@
     if (!topBrand) return;
     var state = brandKey(id);
     var html = state === "home"
-      ? 'Oscar <span>G.</span><span class="brand-second">AutoSpa · Productions · Edits · Products</span>'
+      ? 'O.G.<span>AutoSpa</span><span class="brand-second">&amp; Services</span>'
       : state === "productions"
         ? 'O.G.<span>Productions</span>'
         : state === "detailing"
@@ -366,8 +379,34 @@
         window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
       }
     }
+    updateTabArrows();
     return true;
   }
+
+  var tabPrev = document.getElementById("tabPrev");
+  var tabNext = document.getElementById("tabNext");
+
+  function currentTabIndex() {
+    for (var i = 0; i < tabBtns.length; i++) {
+      if (tabBtns[i].getAttribute("aria-selected") === "true") return i;
+    }
+    return 0;
+  }
+
+  function updateTabArrows() {
+    var index = currentTabIndex();
+    if (tabPrev) tabPrev.disabled = index <= 0;
+    if (tabNext) tabNext.disabled = index >= tabBtns.length - 1;
+  }
+
+  function stepTab(direction) {
+    var index = currentTabIndex() + direction;
+    if (index < 0 || index >= tabBtns.length) return;
+    activateTab(tabBtns[index].getAttribute("data-tab"), { scroll: true });
+  }
+
+  if (tabPrev) tabPrev.addEventListener("click", function () { stepTab(-1); });
+  if (tabNext) tabNext.addEventListener("click", function () { stepTab(1); });
 
   tabBtns.forEach(function (btn, idx) {
     btn.addEventListener("click", function () { activateTab(btn.getAttribute("data-tab"), { scroll: true }); });
