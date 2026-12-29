@@ -164,6 +164,35 @@
       .price-card .pkg-book { margin-top: 14px; }
       .tier-row .pkg-book { margin-top: 0; }
       @media (max-width: 560px) { .svc { grid-template-columns: 44px 1fr; } .svc-num { font-size: 24px; } .maint-row .svc-book { margin-left: auto; } }
+      .ceramic-prep {
+        margin: 8px 0 4px;
+        padding: 20px 22px;
+        background: var(--bg-raised);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+      .ceramic-prep h3 {
+        font-size: 24px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .ceramic-prep p { color: var(--ink-soft); margin-top: 6px; max-width: 640px; }
+      .ceramic-prep ol {
+        margin: 14px 0 0;
+        padding: 0 0 0 22px;
+        color: var(--ink-soft);
+        display: grid;
+        gap: 8px;
+      }
+      .ceramic-prep li { padding-left: 4px; }
+      .ceramic-prep li::marker { color: var(--accent); font-weight: 700; }
+      @media (max-width: 560px) {
+        .ceramic-prep { padding: 16px 16px 18px; }
+        .ceramic-prep h3 { font-size: 21px; }
+      }
 
       /* portfolio */
       .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }

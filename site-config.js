@@ -81,6 +81,10 @@ window.OG_CONFIG = {
     signatureDetail: "https://app.acuityscheduling.com/schedule.php?owner=40723502&appointmentType=100415650",
     ceramicCoating12Month: "https://app.acuityscheduling.com/schedule.php?owner=40723502&appointmentType=100415662",
     ceramicCoating3to5Year: "https://app.acuityscheduling.com/schedule.php?owner=40723502&appointmentType=100415676",
+    /* TODO: 6 Month Ceramic Coating needs its own Acuity appointment type.
+       Until then this Book button uses the general scheduler, the same fallback
+       quote services use when they do not have a dedicated type. */
+    ceramicCoating6Month: "https://app.acuityscheduling.com/schedule.php?owner=40723502",
     wheelCeramicCoating: "https://app.acuityscheduling.com/schedule.php?owner=40723502&appointmentType=100415698",
     interiorLeatherCeramicCoating: "https://app.acuityscheduling.com/schedule.php?owner=40723502&appointmentType=100415712",
     paintCorrection: "https://app.acuityscheduling.com/schedule.php?owner=40723502&appointmentType=100415716",
@@ -217,8 +221,9 @@ window.OG_CONFIG = {
     interiorRestoration: { kind: "quote" },
     polishOnly: { kind: "quote" },
     polishAndWax: { kind: "quote" },
-    ceramicCoating12Month: { kind: "quote" },
-    ceramicCoating3to5Year: { kind: "quote" },
+    ceramicCoating6Month: { kind: "starting", amount: 800 },
+    ceramicCoating12Month: { kind: "starting", amount: 1200 },
+    ceramicCoating3to5Year: { kind: "starting", amount: 1800 },
     wheelCeramicCoating: { kind: "quote" },
     interiorLeatherCeramicCoating: { kind: "quote" },
     windowTint: { kind: "quote" },
@@ -369,6 +374,13 @@ window.OG_CONFIG = {
       group: "detail",
       bookingUrlKey: "polishAndWax",
       priceKey: "polishAndWax",
+      needsUtility: true
+    },
+    ceramicCoating6Month: {
+      name: "Ceramic Coating — 6 Month",
+      group: "detail",
+      bookingUrlKey: "ceramicCoating6Month",
+      priceKey: "ceramicCoating6Month",
       needsUtility: true
     },
     ceramicCoating12Month: {
